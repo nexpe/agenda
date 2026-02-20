@@ -1,0 +1,121 @@
+body{
+margin:0;
+font-family:system-ui;
+background:linear-gradient(135deg,#0f172a,#020617);
+color:white;
+}
+
+/* LOGIN */
+.login{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+height:100vh;
+padding:20px;
+}
+
+.login h2{
+margin-bottom:10px;
+}
+
+input{
+padding:.8rem;
+margin:.4rem 0;
+border-radius:12px;
+border:none;
+width:100%;
+max-width:320px;
+background:#1e293b;
+color:white;
+}
+
+button{
+padding:.7rem 1.1rem;
+border:none;
+border-radius:12px;
+background:linear-gradient(135deg,#3b82f6,#6366f1);
+color:white;
+cursor:pointer;
+margin:5px;
+font-weight:600;
+}
+
+/* PANEL ADMIN */
+.panel{
+display:none;
+padding:1rem;
+max-width:900px;
+margin:auto;
+}
+
+.panel h2{
+margin-top:0;
+}
+
+/* FORMULARIO */
+.form{
+background:#1e293b;
+padding:15px;
+border-radius:18px;
+margin-bottom:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+/* LISTADO PC */
+.tabla-header,
+.fila{
+display:grid;
+grid-template-columns: 2fr 2fr 1fr 1fr auto;
+gap:10px;
+padding:12px;
+align-items:center;
+}
+
+.tabla-header{
+background:#020617;
+font-weight:bold;
+border-radius:12px;
+margin-bottom:10px;
+}
+
+.fila{
+background:#1e293b;
+border-radius:12px;
+margin-bottom:8px;
+transition:.2s;
+}
+
+.fila:hover{
+background:#334155;
+}
+
+/* BOTONES ACCIONES */
+.acciones button{
+padding:.4rem .7rem;
+font-size:.8rem;
+margin:2px;
+}
+
+/* CELULAR */
+@media(max-width:700px){
+
+.tabla-header{
+display:none;
+}
+
+.fila{
+grid-template-columns:1fr;
+gap:5px;
+padding:15px;
+}
+
+.fila div{
+margin-bottom:3px;
+}
+
+.acciones{
+margin-top:10px;
+}
+
+}

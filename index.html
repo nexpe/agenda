@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agenda Familiar</title>
+
+<style>
+:root{
+--bg:#0f172a;
+--card:#1e293b;
+--accent:#3b82f6;
+--accent2:#6366f1;
+}
+
+body{
+margin:0;
+font-family:system-ui,Segoe UI,Arial;
+background:linear-gradient(140deg,var(--bg),#020617);
+color:#fff;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:1rem 1.3rem;
+background:rgba(0,0,0,.25);
+backdrop-filter:blur(10px);
+position:sticky;
+top:0;
+}
+
+header h1{margin:0;font-size:1.2rem}
+
+.admin-link{
+background:linear-gradient(135deg,var(--accent),var(--accent2));
+padding:.5rem 1rem;
+border-radius:12px;
+text-decoration:none;
+color:#fff;
+font-weight:600;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:1rem;
+}
+
+/* TABLA */
+.tabla-header,
+.fila{
+display:grid;
+grid-template-columns: 2fr 2fr 1fr 1fr;
+gap:10px;
+padding:12px;
+align-items:center;
+}
+
+.tabla-header{
+background:#020617;
+font-weight:bold;
+border-radius:12px;
+margin-bottom:10px;
+}
+
+.fila{
+background:#1e293b;
+border-radius:12px;
+margin-bottom:8px;
+transition:.2s;
+}
+
+.fila:hover{
+background:#334155;
+}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+.tabla-header{display:none;}
+.fila{
+grid-template-columns:1fr;
+padding:15px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Agenda Familiar</h1>
+<a class="admin-link" href="admin.html">Admin</a>
+</header>
+
+<div class="container">
+
+<div class="tabla-header">
+  <div>Nombre</div>
+  <div>Teléfono</div>
+  <div>DNI</div>
+  <div>Cumpleaños</div>
+</div>
+
+<div id="lista"></div>
+
+</div>
+
+<script type="module">
+import { initializeApp } from 
+"https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+
+import { getFirestore, collection, getDocs } from
+"https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDRI71oSIVb32btpQFvIRA5jrpgw3dGiVs",
+  authDomain: "agenda-ancho.firebaseapp.com",
+  projectId: "agenda-ancho",
+  storageBucket: "agenda-ancho.firebasestorage.app",
+  messagingSenderId: "874744356534",
+  appId: "1:874744356534:web:0897f99079a4930365d017"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+async function cargar(){
+  const lista=document.getElementById("lista");
+  lista.innerHTML="";
+
+  const querySnapshot = await getDocs(collection(db,"familia"));
+
+  querySnapshot.forEach(doc=>{
+    const p=doc.data();
+
+    lista.innerHTML+=`
+      <div class="fila">
+        <div><b>${p.nombre || ""}</b></div>
+        <div>${p.telefono || ""}</div>
+        <div>${p.dni || ""}</div>
+        <div>${p.cumple || ""}</div>
+      </div>
+    `;
+  });
+}
+
+cargar();
+</script>
+
+</body>
+</html>
+

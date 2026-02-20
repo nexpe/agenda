@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Admin Agenda</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login" id="login">
+
+<button onclick="volver()">← Volver al listado</button>
+
+<h2>Login Administrador</h2>
+
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Entrar</button>
+
+</div>
+
+
+<!-- PANEL ADMIN -->
+<div class="panel" id="panel">
+
+<h2>Administrador</h2>
+
+<div class="form">
+<input id="nombre" placeholder="Nombre">
+<input id="telefono" placeholder="Telefono">
+<input id="dni" placeholder="DNI">
+<input id="cumple" type="date">
+
+<button onclick="guardar()">Guardar</button>
+<button onclick="logout()">Cerrar sesión</button>
+</div>
+
+<hr>
+
+<div class="tabla-header">
+<div>Nombre</div>
+<div>Teléfono</div>
+<div>DNI</div>
+<div>Cumpleaños</div>
+<div>Acciones</div>
+</div>
+
+<div id="lista"></div>
+
+</div>
+
+
+<script type="module">
+
+import { signOut } from 
+"https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+
+import { initializeApp } from 
+"https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+
+import {
+getFirestore,
+collection,
+addDoc,
+getDocs,
+deleteDoc,
+doc,
+updateDoc
+} from 
+"https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+import {
+getAuth,
+signInWithEmailAndPassword,
+onAuthStateChanged
+} from 
+"https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+
+
+const firebaseConfig={
+apiKey:"AIzaSyDRI71oSIVb32btpQFvIRA5jrpgw3dGiVs",
+authDomain:"agenda-ancho.firebaseapp.com",
+projectId:"agenda-ancho",
+storageBucket:"agenda-ancho.firebasestorage.app",
+messagingSenderId:"874744356534",
+appId:"1:874744356534:web:0897f99079a4930365d017"
+};
+
+
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+const auth=getAuth(app);
+
+const loginDiv=document.getElementById("login");
+const panel=document.getElementById("panel");
+
+let editId=null;
+
+
+/* LOGIN */
+window.login=async()=>{
+await signInWithEmailAndPassword(
+auth,
+email.value,
+password.value
+);
+};
+
+
+/* CONTROL LOGIN */
+onAuthStateChanged(auth,user=>{
+if(user){
+loginDiv.style.display="none";
+panel.style.display="block";
+render();
+}
+});
+
+
+/* VOLVER */
+window.volver=()=>{
+window.location.href="index.html";
+};
+
+
+/* LOGOUT */
+window.logout=async()=>{
+await signOut(auth);
+location.reload();
+};
+
+
+/* MOSTRAR DATOS */
+async function render(){
+
+const lista=document.getElementById("lista");
+lista.innerHTML="";
+
+const query=await getDocs(collection(db,"familia"));
+
+query.forEach(d=>{
+
+const p=d.data();
+
+lista.innerHTML+=`
+<div class="fila">
+
+<div>${p.nombre}</div>
+<div>${p.telefono}</div>
+<div>${p.dni}</div>
+<div>${p.cumple}</div>
+
+<div class="acciones">
+<button onclick="editar('${d.id}','${p.nombre}','${p.telefono}','${p.dni}','${p.cumple}')">Editar</button>
+<button onclick="eliminar('${d.id}')">Eliminar</button>
+</div>
+
+</div>
+`;
+
+});
+
+}
+
+
+/* EDITAR */
+window.editar=(id,n,t,d,c)=>{
+nombre.value=n;
+telefono.value=t;
+dni.value=d;
+cumple.value=c;
+editId=id;
+};
+
+
+/* ELIMINAR */
+window.eliminar=async(id)=>{
+await deleteDoc(doc(db,"familia",id));
+render();
+};
+
+
+/* GUARDAR */
+window.guardar=async()=>{
+
+if(editId){
+
+await updateDoc(doc(db,"familia",editId),{
+nombre:nombre.value,
+telefono:telefono.value,
+dni:dni.value,
+cumple:cumple.value
+});
+
+editId=null;
+
+}else{
+
+await addDoc(collection(db,"familia"),{
+nombre:nombre.value,
+telefono:telefono.value,
+dni:dni.value,
+cumple:cumple.value
+});
+
+}
+
+nombre.value="";
+telefono.value="";
+dni.value="";
+cumple.value="";
+
+render();
+
+};
+
+</script>
+
+</body>
+</html>
+
